@@ -9,7 +9,7 @@ import { buildTrackBars, useMotionPreference } from "@/lib/motion";
 import type { Track } from "@/lib/spotify";
 
 const PILL_BASE =
-  "flex h-9 min-w-0 max-w-full items-center overflow-hidden rounded-md border-2 border-line bg-surface text-xs sm:max-w-60 sm:text-sm md:max-w-72";
+  "flex h-9 min-w-0 max-w-48 items-center overflow-hidden rounded-md border-2 border-line bg-surface text-xs sm:max-w-60 sm:text-sm md:max-w-72";
 
 const AMBIENT_BAR_COUNT = 44;
 const PILL_BAR_COUNT = 4;

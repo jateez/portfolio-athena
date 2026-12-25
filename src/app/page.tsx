@@ -49,9 +49,9 @@ export default function Home() {
           </div>
 
           <p className="max-w-xl leading-relaxed text-muted">
-            I love building software that makes a real difference in people&apos;s everyday lives —
-            it&apos;s a big reason I work in banking, where reliable systems reach millions of
-            people. I graduated in Computer Science from Brawijaya University, hold the{" "}
+            I&apos;m a software engineer who enjoys building applications that make an impact and
+            experimenting with new technologies. I graduated in Computer Science from Brawijaya
+            University, hold the{" "}
             <a
               href={site.credlyUrl}
               {...EXTERNAL_LINK_PROPS}
@@ -59,8 +59,8 @@ export default function Home() {
             >
               Google Certified Associate Cloud Engineer
             </a>{" "}
-            credential, and enjoy working across the stack from backend services to clean
-            interfaces.
+            credential, and love building reliable software that makes a real difference in
+            people&apos;s everyday lives.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
