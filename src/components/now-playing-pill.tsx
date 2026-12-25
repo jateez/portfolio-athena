@@ -105,7 +105,7 @@ export default function NowPlayingPill({ track }: { track: Track }) {
           aria-pressed={!enabled}
           aria-label={enabled ? "Turn off audio visualizer" : "Turn on audio visualizer"}
           title={enabled ? "Turn off audio visualizer" : "Turn on audio visualizer"}
-          className="flex h-full shrink-0 items-center justify-center border-l-2 border-line bg-tag/70 px-2 text-muted transition hover:bg-tag hover:text-fg"
+          className="flex h-full shrink-0 cursor-pointer items-center justify-center border-l-2 border-line bg-tag/70 px-2 text-muted transition hover:bg-tag hover:text-fg active:scale-95"
         >
           {enabled ? (
             <Pause size={12} aria-hidden="true" />

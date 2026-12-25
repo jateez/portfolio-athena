@@ -60,6 +60,10 @@ body {
   outline-offset: 2px;
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Shared neo-brutalist card: clean outline + crisp hard offset shadow */
 @utility card {
   @apply overflow-hidden rounded-lg border-2 border-line bg-surface shadow-brutal;
