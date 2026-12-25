@@ -83,7 +83,7 @@ export default function Home() {
           <div className="size-44 overflow-hidden rounded-2xl border-2 border-line bg-bg shadow-brutal transition duration-300 hover:-rotate-2 md:size-52">
             <Image
               src="/avatar.jpg"
-              alt="2D cartoon avatar of Arya Wibowo Jati holding coffee"
+              alt="Hand-drawn Chiikawa-style bear developer in a blue hoodie typing on a laptop with coffee"
               width={208}
               height={208}
               priority
