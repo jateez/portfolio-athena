@@ -22,6 +22,7 @@ export const projects: Project[] = [
     techStacks: [TECH.rust, TECH.gpui, TECH.win32],
     repoUrl: "https://github.com/jateez/qurir",
     appUrl: "https://github.com/jateez/qurir/releases/latest",
+    image: "/projects/qurir.png",
     featured: true,
   },
   {
@@ -40,6 +41,7 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/jateez/fintrack",
     appUrl: "https://fintrack.aryawjati.workers.dev",
+    image: "/projects/fintrack.png",
     featured: true,
   },
   {
@@ -57,6 +59,7 @@ export const projects: Project[] = [
       TECH.postgresql,
     ],
     repoUrl: "https://github.com/jateez/gymtrack",
+    image: "/projects/gymtrack.png",
   },
   {
     name: "Mencatat",
@@ -65,6 +68,7 @@ export const projects: Project[] = [
     techStacks: [TECH.rust, TECH.gpui, TECH.win32],
     repoUrl: "https://github.com/jateez/mencatat",
     appUrl: "https://github.com/jateez/mencatat/releases/latest",
+    image: "/projects/mencatat.png",
   },
   {
     name: "Snappingshot",
@@ -73,6 +77,7 @@ export const projects: Project[] = [
     techStacks: [TECH.rust, TECH.gpui, TECH.win32],
     repoUrl: "https://github.com/jateez/snappingshot",
     appUrl: "https://github.com/jateez/snappingshot/releases/latest",
+    image: "/projects/snappingshot.png",
   },
   {
     name: "Wi-Fi Switcheroo",
@@ -81,6 +86,7 @@ export const projects: Project[] = [
     techStacks: [TECH.rust, TECH.win32],
     repoUrl: "https://github.com/jateez/wifi-switcheroo",
     appUrl: "https://github.com/jateez/wifi-switcheroo/releases/latest",
+    image: "/projects/wifi-switcheroo.png",
   },
   {
     name: "YangTu",
