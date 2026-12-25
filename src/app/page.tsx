@@ -1,7 +1,7 @@
 import { ArrowRight, Award, Cloud, Code2, Layout, Server } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
+import BearAvatar from "@/components/bear-avatar";
 import { Highlight } from "@/components/page-header";
 import ProjectCard from "@/components/project-card";
 import Tag from "@/components/tag";
@@ -79,18 +79,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mx-auto shrink-0 md:mx-0">
-          <div className="size-44 overflow-hidden rounded-2xl border-2 border-line bg-bg shadow-brutal transition duration-300 hover:-rotate-2 md:size-52">
-            <Image
-              src="/avatar.jpg"
-              alt="Hand-painted Chiikawa-style watercolor illustration of a determined little bear in a cobalt-blue hoodie furiously typing on a laptop beside a steaming mug of coffee"
-              width={208}
-              height={208}
-              priority
-              className="size-full object-cover"
-            />
-          </div>
-        </div>
+        <BearAvatar />
       </section>
 
       <section

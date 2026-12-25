@@ -1,10 +1,12 @@
 "use client";
 
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { openCommandPalette } from "@/components/command-palette";
+import ThemeToggle from "@/components/theme-toggle";
 import { navLinks, ROUTES, site } from "@/data/site";
 
 // `nowPlaying` is the server-rendered Spotify status, passed in from the layout.
@@ -65,24 +67,53 @@ export default function Navbar({ nowPlaying }: { nowPlaying: React.ReactNode }) 
 
         <div className="hidden shrink-0 items-center gap-1.5 md:flex">
           {links}
-          <div className="ml-2">{resume}</div>
+          <div className="ml-1.5 flex items-center gap-1.5">
+            {resume}
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Open command palette (Ctrl+K)"
+              title="Quick commands (Ctrl+K)"
+              className="flex h-9 shrink-0 items-center gap-1 rounded-md border-2 border-line bg-surface px-2 font-mono text-xs font-semibold text-muted shadow-brutal-sm transition hover:translate-x-0.5 hover:translate-y-0.5 hover:text-fg hover:shadow-none"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span>⌘K</span>
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          className="shrink-0 rounded-md border-2 border-line bg-surface p-1.5 shadow-brutal-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none md:hidden"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface shadow-brutal-sm transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
         <div className="flex flex-col gap-2 border-t-2 border-line bg-bg px-4 py-4 md:hidden">
           {links}
-          <div className="pt-1">{resume}</div>
+          <div className="flex items-center gap-2 pt-1">
+            <div className="flex-1">{resume}</div>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openCommandPalette();
+              }}
+              className="flex h-9 items-center gap-1.5 rounded-md border-2 border-line bg-surface px-3 font-mono text-xs font-semibold text-muted shadow-brutal-sm"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span>⌘K</span>
+            </button>
+          </div>
         </div>
       )}
     </header>

@@ -53,6 +53,7 @@ export const site = {
   name: "Arya Wibowo Jati",
   handle: "jateez",
   url: "https://jateez.my.id",
+  email: "arya.wjati@gmail.com",
   title: "Arya | Software Engineer",
   description: "Arya Wibowo Jati's personal website and software engineering portfolio.",
   cvUrl: "https://cv.jateez.workers.dev",
@@ -69,7 +70,7 @@ export const socialLinks = [
   { href: "https://www.x.com/aryawjati", label: "twitter" },
   { href: "https://www.linkedin.com/in/aryawjati", label: "linkedin" },
   { href: "https://www.github.com/jateez", label: "github" },
-  { href: "mailto:arya.wjati@gmail.com", label: "mail" },
+  { href: `mailto:${site.email}`, label: "mail" },
 ] as const;
 
 export const skillGroups: { title: string; skills: Tech[] }[] = [
