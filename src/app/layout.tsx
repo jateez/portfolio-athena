@@ -1,25 +1,34 @@
 import type { Metadata } from "next";
+import { DM_Sans, Public_Sans } from "next/font/google";
+import { Suspense } from "react";
+
+import Footer from "@/components/footer";
+import Navbar from "@/components/navbar";
+import NowPlaying, { NowPlayingFallback } from "@/components/now-playing";
+import { site } from "@/data/site";
 
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { dmSans, publicSans } from "@/lib/fonts";
+
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+
 export const metadata: Metadata = {
-  title: "Arya | Software Engineer",
-  description: "Arya Wibowo Jati personal website that contains his portfolio as a software engineer",
-  icons: "@/icon.jpg",
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${publicSans.variable} ${dmSans.variable} font-sans antialiased bg-[#fff4e0] text-[#000]`}>
-        <Navbar />
-        <div className="mx-auto max-w-4xl min-h-screen">{children}</div>
+    <html lang="en" className={`${publicSans.variable} ${dmSans.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <Navbar
+          nowPlaying={
+            <Suspense fallback={<NowPlayingFallback />}>
+              <NowPlaying />
+            </Suspense>
+          }
+        />
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12">{children}</main>
         <Footer />
       </body>
     </html>
