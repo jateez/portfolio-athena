@@ -52,7 +52,7 @@ export default function Navbar({ nowPlaying }: { nowPlaying: React.ReactNode }) 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-line bg-bg/90 backdrop-blur-md">
       <nav className="relative mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-3">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           <Link
             href={ROUTES.home}
             onClick={() => setOpen(false)}

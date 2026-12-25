@@ -9,9 +9,9 @@ import { buildTrackBars, useMotionPreference } from "@/lib/motion";
 import type { Track } from "@/lib/spotify";
 
 const PILL_BASE =
-  "flex h-9 min-w-0 max-w-44 items-center overflow-hidden rounded-md border-2 border-line bg-surface text-xs sm:max-w-60 sm:text-sm md:max-w-72";
+  "flex h-9 min-w-0 max-w-full items-center overflow-hidden rounded-md border-2 border-line bg-surface text-xs sm:max-w-60 sm:text-sm md:max-w-72";
 
-const AMBIENT_BAR_COUNT = 28;
+const AMBIENT_BAR_COUNT = 44;
 const PILL_BAR_COUNT = 4;
 
 type EqBarStyle = CSSProperties & {
@@ -132,12 +132,12 @@ export default function NowPlayingPill({ track }: { track: Track }) {
       {enabled && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 bottom-0 flex h-2.5 items-end justify-between gap-1 overflow-hidden opacity-35"
+          className="pointer-events-none absolute inset-x-4 bottom-0 flex h-2 items-end justify-between overflow-hidden opacity-45"
         >
           {ambientBars.map((bar, index) => (
             <span
               key={index}
-              className="eq-bar h-full flex-1 rounded-t-xs bg-accent"
+              className="eq-bar h-full w-[3px] shrink-0 rounded-t-full bg-accent"
               style={
                 {
                   "--eq-duration": `${Math.round(bar.durationMs * 1.15)}ms`,
