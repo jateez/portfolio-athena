@@ -39,7 +39,24 @@ export const projects: Project[] = [
       TECH.postgresql,
     ],
     repoUrl: "https://github.com/jateez/fintrack",
+    appUrl: "https://fintrack.aryawjati.workers.dev",
     featured: true,
+  },
+  {
+    name: "Gymtrack",
+    description:
+      "Offline-first personal workout tracker PWA with progressive overload charts, rest timers, IndexedDB sync, and interactive 3D exercise demos.",
+    techStacks: [
+      TECH.typescript,
+      TECH.react,
+      TECH.vite,
+      TECH.tailwind,
+      TECH.pwa,
+      TECH.cloudflareWorkers,
+      TECH.supabase,
+      TECH.postgresql,
+    ],
+    repoUrl: "https://github.com/jateez/gymtrack",
   },
   {
     name: "Mencatat",
