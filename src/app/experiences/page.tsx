@@ -23,12 +23,13 @@ export default function ExperiencesPage() {
       </PageHeader>
 
       <ol className="ml-2 border-l-2 border-line">
-        {experiences.map((experience) => {
+        {experiences.map((experience, index) => {
           const isCurrent = !experience.end;
           return (
             <li
               key={`${experience.title}-${experience.organization}`}
-              className="relative pb-8 pl-6 last:pb-0 sm:pl-8"
+              className="animate-enter relative pb-8 pl-6 last:pb-0 sm:pl-8"
+              style={{ "--enter-delay": `${index * 55}ms` } as React.CSSProperties}
             >
               <span
                 className={`absolute top-6 -left-[9px] size-4 rounded-full border-2 border-line ${

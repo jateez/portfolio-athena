@@ -32,7 +32,7 @@ const HIGHLIGHTS = [
 export default function Home() {
   return (
     <div className="space-y-16">
-      <section className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center md:gap-12">
+      <section className="animate-enter flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center md:gap-12">
         <div className="min-w-0 flex-1 space-y-4">
           <p className="inline-flex items-center gap-2 rounded-md border-2 border-line bg-surface px-2.5 py-1 text-xs font-semibold shadow-brutal-sm">
             <span className="size-2 rounded-xs bg-accent" aria-hidden="true" />
@@ -49,9 +49,9 @@ export default function Home() {
           </div>
 
           <p className="max-w-xl leading-relaxed text-muted">
-            I&apos;m a software engineer who enjoys building applications that make an impact and
-            experimenting with new technologies. I graduated in Computer Science from Brawijaya
-            University, hold the{" "}
+            I love building software that makes a real difference in people&apos;s everyday lives —
+            it&apos;s a big reason I work in banking, where reliable systems reach millions of
+            people. I graduated in Computer Science from Brawijaya University, hold the{" "}
             <a
               href={site.credlyUrl}
               {...EXTERNAL_LINK_PROPS}
@@ -59,7 +59,7 @@ export default function Home() {
             >
               Google Certified Associate Cloud Engineer
             </a>{" "}
-            credential, and love building clean software from backend systems to polished
+            credential, and enjoy working across the stack from backend services to clean
             interfaces.
           </p>
 
@@ -93,7 +93,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="Highlights" className="grid gap-3 sm:grid-cols-3">
+      <section
+        aria-label="Highlights"
+        className="animate-enter grid gap-3 sm:grid-cols-3"
+        style={{ "--enter-delay": "60ms" } as React.CSSProperties}
+      >
         {HIGHLIGHTS.map((item) => {
           const content = (
             <div className="flex items-start gap-2.5 p-3.5">
@@ -129,7 +133,10 @@ export default function Home() {
         })}
       </section>
 
-      <section>
+      <section
+        className="animate-enter"
+        style={{ "--enter-delay": "120ms" } as React.CSSProperties}
+      >
         <SectionTitle>Technologies I work with</SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2">
           {skillGroups.map((group, index) => {
@@ -153,7 +160,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section
+        className="animate-enter"
+        style={{ "--enter-delay": "180ms" } as React.CSSProperties}
+      >
         <SectionTitle>Featured projects</SectionTitle>
         <div className="grid gap-6 md:grid-cols-3">
           {featuredProjects.map((project, index) => (

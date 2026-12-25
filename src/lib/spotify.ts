@@ -3,16 +3,22 @@
 import { connection } from "next/server";
 
 export type Track = {
+  id: string;
   title: string;
   artist: string;
   albumImageUrl?: string;
   url: string;
+  progressMs?: number;
+  durationMs?: number;
 };
 
 type CurrentlyPlaying = {
   is_playing: boolean;
+  progress_ms?: number;
   item: {
+    id?: string;
     name: string;
+    duration_ms?: number;
     artists: { name: string }[];
     album: { images: { url: string }[] };
     external_urls: { spotify: string };
@@ -54,13 +60,16 @@ export async function getNowPlaying(): Promise<Track | null> {
     const data: CurrentlyPlaying = await res.json();
     if (!data.is_playing || !data.item?.external_urls?.spotify) return null;
 
-    const { name, artists, album, external_urls } = data.item;
+    const { id, name, duration_ms, artists, album, external_urls } = data.item;
     return {
+      id: id ?? external_urls.spotify,
       title: name,
       artist: (artists ?? []).map((artist) => artist.name).join(", "),
       // Images are sorted largest first; the last one is the small thumbnail.
       albumImageUrl: album?.images?.at(-1)?.url,
       url: external_urls.spotify,
+      progressMs: data.progress_ms,
+      durationMs: duration_ms,
     };
   } catch (error) {
     console.error(error);
