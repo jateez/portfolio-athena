@@ -1,4 +1,4 @@
-import { ArrowRight, Award, Cloud, Code2, Layout, Server, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Cloud, Code2, Layout, Server } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -34,9 +34,9 @@ export default function Home() {
     <div className="space-y-16">
       <section className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center md:gap-12">
         <div className="min-w-0 flex-1 space-y-4">
-          <p className="inline-flex items-center gap-1.5 rounded-md border-2 border-line bg-surface px-2.5 py-1 text-xs font-semibold shadow-brutal-sm">
-            <Sparkles size={13} className="text-accent" aria-hidden="true" />
-            Hello! Welcome to my corner of the web
+          <p className="inline-flex items-center gap-2 rounded-md border-2 border-line bg-surface px-2.5 py-1 text-xs font-semibold shadow-brutal-sm">
+            <span className="size-2 rounded-xs bg-accent" aria-hidden="true" />
+            Hello, welcome!
           </p>
 
           <div className="space-y-1">
@@ -59,7 +59,7 @@ export default function Home() {
             >
               Google Certified Associate Cloud Engineer
             </a>{" "}
-            credential, and love crafting clean software from backend systems to polished
+            credential, and love building clean software from backend systems to polished
             interfaces.
           </p>
 
@@ -79,7 +79,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative mx-auto shrink-0 md:mx-0">
+        <div className="mx-auto shrink-0 md:mx-0">
           <div className="size-44 overflow-hidden rounded-2xl border-2 border-line bg-bg shadow-brutal transition duration-300 hover:-rotate-2 md:size-52">
             <Image
               src="/avatar.jpg"
@@ -90,9 +90,6 @@ export default function Home() {
               className="size-full object-cover"
             />
           </div>
-          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-md border-2 border-line bg-surface px-2.5 py-0.5 font-heading text-xs font-bold whitespace-nowrap shadow-brutal-sm">
-            coffee &amp; code ✦
-          </span>
         </div>
       </section>
 
