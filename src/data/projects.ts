@@ -16,6 +16,56 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Qurir",
+    description:
+      "Fast, offline-first API client built with Rust and GPUI. Designed as a lightweight, keyboard-driven replacement for Postman and Bruno with Vim motions, collections, environments, and Windows Credential Manager support.",
+    techStacks: [TECH.rust, TECH.gpui, TECH.win32],
+    repoUrl: "https://github.com/jateez/qurir",
+    appUrl: "https://github.com/jateez/qurir/releases/latest",
+    featured: true,
+  },
+  {
+    name: "Fintrack",
+    description:
+      "Offline-first personal spending tracker PWA that automatically captures Indonesian bank emails and payment notifications via Cloudflare Workers, Supabase, and IndexedDB sync.",
+    techStacks: [
+      TECH.typescript,
+      TECH.react,
+      TECH.vite,
+      TECH.tailwind,
+      TECH.pwa,
+      TECH.cloudflareWorkers,
+      TECH.supabase,
+      TECH.postgresql,
+    ],
+    repoUrl: "https://github.com/jateez/fintrack",
+    featured: true,
+  },
+  {
+    name: "Mencatat",
+    description:
+      "Minimalist, native Windows text editor with Vim motions, zero-dependency syntax highlighting across 19 developer formats, split panes, and instant startup.",
+    techStacks: [TECH.rust, TECH.gpui, TECH.win32],
+    repoUrl: "https://github.com/jateez/mencatat",
+    appUrl: "https://github.com/jateez/mencatat/releases/latest",
+  },
+  {
+    name: "Snappingshot",
+    description:
+      "Lightweight, keyboard-driven Windows screen snipping and recording tool built in Rust with GPUI, Direct3D capture, annotations, QR decoding, and offline OCR.",
+    techStacks: [TECH.rust, TECH.gpui, TECH.win32],
+    repoUrl: "https://github.com/jateez/snappingshot",
+    appUrl: "https://github.com/jateez/snappingshot/releases/latest",
+  },
+  {
+    name: "Wi-Fi Switcheroo",
+    description:
+      "Windows system tray utility that automatically switches between prioritized Wi-Fi networks based on the active desktop app or browser URL.",
+    techStacks: [TECH.rust, TECH.win32],
+    repoUrl: "https://github.com/jateez/wifi-switcheroo",
+    appUrl: "https://github.com/jateez/wifi-switcheroo/releases/latest",
+  },
+  {
     name: "YangTu",
     description:
       "A service platform that enables users to order home cleaning and shopping delivery services in a single app. Users can choose to be Jalu (service requester) or Yusa (task performer).",
@@ -55,7 +105,6 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/orgs/Bangkit-Project-FitMe/",
     image: "/projects/fitmelook.png",
     note: "Led the team as project manager, while also collaborating with my partner on backend development and cloud infrastructure. Through problem-oriented data exploration, we designed FitMeLook with iterative AI adjustments to enhance the accuracy of personalized recommendations.",
-    featured: true,
   },
   {
     name: "Pndk.in",
@@ -64,7 +113,6 @@ export const projects: Project[] = [
     techStacks: [TECH.go, TECH.postgresql, TECH.react],
     repoUrl: "https://github.com/jateez/pndk.in/",
     appUrl: "https://pndkin.xyz",
-    featured: true,
   },
   {
     name: "Roastify",

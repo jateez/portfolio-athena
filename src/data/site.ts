@@ -12,11 +12,14 @@ export const EXTERNAL_LINK_PROPS = {
 export const TECH = {
   javascript: "JavaScript",
   typescript: "TypeScript",
+  rust: "Rust",
   go: "Go",
   php: "PHP",
   java: "Java",
   html: "HTML",
   css: "CSS",
+  gpui: "GPUI",
+  win32: "Win32",
   react: "React",
   nextjs: "Next.js",
   reactNative: "React Native",
@@ -24,6 +27,7 @@ export const TECH = {
   daisyUi: "DaisyUI",
   bootstrap5: "Bootstrap 5",
   vite: "Vite",
+  pwa: "PWA",
   blade: "Blade",
   nodejs: "Node.js",
   bun: "Bun",
@@ -31,6 +35,8 @@ export const TECH = {
   nestjs: "NestJS",
   hapi: "Hapi.js",
   laravel: "Laravel",
+  cloudflareWorkers: "Cloudflare Workers",
+  supabase: "Supabase",
   apolloGraphql: "Apollo GraphQL",
   socketIo: "Socket.IO",
   mysql: "MySQL",
@@ -74,7 +80,7 @@ export const socialLinks = [
 ] as const;
 
 export const skillGroups: { title: string; skills: Tech[] }[] = [
-  { title: "Languages", skills: [TECH.javascript, TECH.typescript, TECH.go, TECH.php] },
+  { title: "Languages", skills: [TECH.typescript, TECH.javascript, TECH.go, TECH.rust, TECH.php] },
   {
     title: "Frontend & Mobile",
     skills: [TECH.react, TECH.nextjs, TECH.reactNative, TECH.tailwind],
