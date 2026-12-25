@@ -5,7 +5,7 @@ import Image from "next/image";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 
 import { EXTERNAL_LINK_PROPS } from "@/data/site";
-import { buildTrackBars, useMotionPreference } from "@/lib/motion";
+import { buildTrackBars, useVisualizerPreference } from "@/lib/motion";
 import type { Track } from "@/lib/spotify";
 
 const PILL_BASE =
@@ -22,7 +22,7 @@ type EqBarStyle = CSSProperties & {
 };
 
 export default function NowPlayingPill({ track }: { track: Track }) {
-  const { enabled, toggle } = useMotionPreference();
+  const { enabled, toggle } = useVisualizerPreference();
   const seedKey = `${track.id}:${track.title}:${track.artist}`;
 
   const pillBars = useMemo(() => buildTrackBars(seedKey, PILL_BAR_COUNT), [seedKey]);
@@ -103,10 +103,8 @@ export default function NowPlayingPill({ track }: { track: Track }) {
           type="button"
           onClick={toggle}
           aria-pressed={!enabled}
-          aria-label={
-            enabled ? "Turn off visualizer and animations" : "Turn on visualizer and animations"
-          }
-          title={enabled ? "Pause visualizer & animations" : "Enable visualizer & animations"}
+          aria-label={enabled ? "Turn off audio visualizer" : "Turn on audio visualizer"}
+          title={enabled ? "Turn off audio visualizer" : "Turn on audio visualizer"}
           className="flex h-full shrink-0 items-center justify-center border-l-2 border-line bg-tag/70 px-2 text-muted transition hover:bg-tag hover:text-fg"
         >
           {enabled ? (

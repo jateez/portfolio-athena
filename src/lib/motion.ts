@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-export const MOTION_STORAGE_KEY = "jateez:motion";
-export const MOTION_ATTR = "data-motion";
-export const MOTION_EVENT = "jateez:motion-change";
+export const VISUALIZER_STORAGE_KEY = "jateez:visualizer";
+export const VISUALIZER_EVENT = "jateez:visualizer-change";
 
-export type MotionState = "on" | "off";
+export type VisualizerState = "on" | "off";
 
 export type VisualizerBar = {
   durationMs: number;
@@ -50,10 +49,10 @@ export function buildTrackBars(seedKey: string, count: number): VisualizerBar[] 
   });
 }
 
-function getMotionSnapshot(): MotionState {
+function getVisualizerSnapshot(): VisualizerState {
   if (typeof window === "undefined") return "on";
   try {
-    const saved = window.localStorage.getItem(MOTION_STORAGE_KEY);
+    const saved = window.localStorage.getItem(VISUALIZER_STORAGE_KEY);
     if (saved === "on" || saved === "off") return saved;
   } catch {
     // Ignore storage errors (private browsing, restricted storage)
@@ -61,50 +60,45 @@ function getMotionSnapshot(): MotionState {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
 }
 
-function getServerSnapshot(): MotionState {
+function getServerSnapshot(): VisualizerState {
   return "on";
 }
 
-function subscribeMotion(callback: () => void) {
+function subscribeVisualizer(callback: () => void) {
   if (typeof window === "undefined") return () => {};
 
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   const onStorage = (event: StorageEvent) => {
-    if (event.key === MOTION_STORAGE_KEY) callback();
+    if (event.key === VISUALIZER_STORAGE_KEY) callback();
   };
 
-  window.addEventListener(MOTION_EVENT, callback);
+  window.addEventListener(VISUALIZER_EVENT, callback);
   window.addEventListener("storage", onStorage);
   media.addEventListener("change", callback);
 
   return () => {
-    window.removeEventListener(MOTION_EVENT, callback);
+    window.removeEventListener(VISUALIZER_EVENT, callback);
     window.removeEventListener("storage", onStorage);
     media.removeEventListener("change", callback);
   };
 }
 
 /**
- * Shared site-wide motion preference (controls both page animations and the Spotify visualizer).
- * Defaults to respecting `prefers-reduced-motion` and persists user overrides in localStorage.
+ * Visitor-controlled toggle for the Spotify audio visualizer.
+ * Respects `prefers-reduced-motion` by default and persists overrides in localStorage.
  */
-export function useMotionPreference() {
-  const motion = useSyncExternalStore(subscribeMotion, getMotionSnapshot, getServerSnapshot);
-
-  useEffect(() => {
-    document.documentElement.setAttribute(MOTION_ATTR, motion);
-  }, [motion]);
+export function useVisualizerPreference() {
+  const state = useSyncExternalStore(subscribeVisualizer, getVisualizerSnapshot, getServerSnapshot);
 
   const toggle = useCallback(() => {
-    const next: MotionState = getMotionSnapshot() === "on" ? "off" : "on";
-    document.documentElement.setAttribute(MOTION_ATTR, next);
+    const next: VisualizerState = getVisualizerSnapshot() === "on" ? "off" : "on";
     try {
-      window.localStorage.setItem(MOTION_STORAGE_KEY, next);
+      window.localStorage.setItem(VISUALIZER_STORAGE_KEY, next);
     } catch {
       // Ignore storage errors
     }
-    window.dispatchEvent(new Event(MOTION_EVENT));
+    window.dispatchEvent(new Event(VISUALIZER_EVENT));
   }, []);
 
-  return { motion, enabled: motion === "on", toggle };
+  return { enabled: state === "on", toggle };
 }

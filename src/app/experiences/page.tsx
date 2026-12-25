@@ -29,7 +29,7 @@ export default function ExperiencesPage() {
             <li
               key={`${experience.title}-${experience.organization}`}
               className="animate-enter relative pb-8 pl-6 last:pb-0 sm:pl-8"
-              style={{ "--enter-delay": `${index * 55}ms` } as React.CSSProperties}
+              style={{ "--enter-delay": `${index * 40}ms` } as React.CSSProperties}
             >
               <span
                 className={`absolute top-6 -left-[9px] size-4 rounded-full border-2 border-line ${

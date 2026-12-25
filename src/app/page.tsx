@@ -96,7 +96,7 @@ export default function Home() {
       <section
         aria-label="Highlights"
         className="animate-enter grid gap-3 sm:grid-cols-3"
-        style={{ "--enter-delay": "60ms" } as React.CSSProperties}
+        style={{ "--enter-delay": "40ms" } as React.CSSProperties}
       >
         {HIGHLIGHTS.map((item) => {
           const content = (
@@ -133,10 +133,7 @@ export default function Home() {
         })}
       </section>
 
-      <section
-        className="animate-enter"
-        style={{ "--enter-delay": "120ms" } as React.CSSProperties}
-      >
+      <section className="animate-enter" style={{ "--enter-delay": "80ms" } as React.CSSProperties}>
         <SectionTitle>Technologies I work with</SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2">
           {skillGroups.map((group, index) => {
@@ -162,7 +159,7 @@ export default function Home() {
 
       <section
         className="animate-enter"
-        style={{ "--enter-delay": "180ms" } as React.CSSProperties}
+        style={{ "--enter-delay": "120ms" } as React.CSSProperties}
       >
         <SectionTitle>Featured projects</SectionTitle>
         <div className="grid gap-6 md:grid-cols-3">

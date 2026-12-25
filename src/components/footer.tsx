@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 
-import MotionToggle from "@/components/motion-toggle";
 import { EXTERNAL_LINK_PROPS, site, socialLinks } from "@/data/site";
 
 async function currentYear() {
@@ -15,22 +14,19 @@ export default async function Footer() {
         <p className="text-muted">
           © {site.name} {await currentYear()}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <ul className="flex flex-wrap items-center justify-center gap-4">
-            {socialLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...EXTERNAL_LINK_PROPS}
-                  className="inline-flex items-center gap-0.5 font-medium text-fg transition duration-150 hover:text-accent"
-                >
-                  {link.label} <ArrowUpRight size={14} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <MotionToggle />
-        </div>
+        <ul className="flex flex-wrap items-center justify-center gap-4">
+          {socialLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                {...EXTERNAL_LINK_PROPS}
+                className="inline-flex items-center gap-0.5 font-medium text-fg transition duration-150 hover:text-accent"
+              >
+                {link.label} <ArrowUpRight size={14} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

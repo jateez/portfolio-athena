@@ -74,7 +74,7 @@ body {
 @keyframes enter-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -96,7 +96,7 @@ body {
 }
 
 .animate-enter {
-  animation: enter-up 320ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+  animation: enter-up 240ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
 }
 
 .eq-bar {
@@ -111,38 +111,10 @@ body {
   opacity: 0.55;
 }
 
-/* Visitor-controlled kill switch + OS reduced-motion respect */
-html[data-motion="off"] *,
-html[data-motion="off"] *::before,
-html[data-motion="off"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
-}
-
-html[data-motion="off"] .animate-enter {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-html[data-motion="off"] .eq-bar {
-  animation: none !important;
-  transform: scaleY(0.32) !important;
-  opacity: 0.55;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="on"]) .animate-enter {
+  .animate-enter {
     animation: none;
     opacity: 1;
     transform: none;
-  }
-
-  html:not([data-motion="on"]) .eq-bar {
-    animation: none;
-    transform: scaleY(0.32);
-    opacity: 0.55;
   }
 }
