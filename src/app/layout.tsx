@@ -13,6 +13,7 @@ const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sa
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
 };

@@ -52,6 +52,7 @@ export type Tech = (typeof TECH)[keyof typeof TECH];
 export const site = {
   name: "Arya Wibowo Jati",
   handle: "jateez",
+  url: "https://jateez.my.id",
   title: "Arya | Software Engineer",
   description: "Arya Wibowo Jati's personal website and software engineering portfolio.",
   cvUrl: "https://cv.jateez.workers.dev",

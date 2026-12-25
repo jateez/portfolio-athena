@@ -1,4 +1,4 @@
-import { TECH, type Tech } from "@/data/site";
+import { site, TECH, type Tech } from "@/data/site";
 
 export type Project = {
   name: string;
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "A simple portfolio website. This project was created to showcase my works and help me hone my Next.js competencies.",
     techStacks: [TECH.typescript, TECH.nextjs, TECH.react, TECH.tailwind],
     repoUrl: "https://github.com/jateez/portfolio-athena",
-    appUrl: "https://jateez.dev",
+    appUrl: site.url,
     image: "/projects/portfolio-athena.png",
     ongoing: true,
   },
